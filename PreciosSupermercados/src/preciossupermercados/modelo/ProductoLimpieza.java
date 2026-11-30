@@ -84,7 +84,8 @@ public class ProductoLimpieza extends Producto {
         return datosComunes() + ";;" + usos + ";" + ambito;
 
     }
-/*
+
+    /*
     @Override
     public String toString() {
         return super.toString() + " Usos: " + usos + " Ambito: " + ambito;
@@ -92,8 +93,8 @@ public class ProductoLimpieza extends Producto {
 
     @Override
     public String toString() {
-       
+
         return "ProductoLimpieza{" + super.toString() + ", usos=" + usos + ", ambito=" + ambito + '}';
     }
-    
+
 }

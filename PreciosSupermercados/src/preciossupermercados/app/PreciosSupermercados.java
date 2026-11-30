@@ -10,6 +10,11 @@ import preciossupermercados.modelo.Producto;
 import preciossupermercados.modelo.ProductoAlimentario;
 import preciossupermercados.modelo.ProductoLimpieza;
 import preciossupermercados.modelo.Supermercado;
+import preciossupermercados.modelo.Precio;
+import java.time.LocalDate;
+import java.time.Month;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -35,7 +40,7 @@ public class PreciosSupermercados {
 
         //PRUEBA
         Producto leche = new ProductoAlimentario("Leche", "Pascual", "Lacteos", 1, "l", false);
-        Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 1, "kg", false);
+        Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
         Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
 
         //MUESTRTA DE LA PRUEBA
@@ -75,22 +80,68 @@ public class PreciosSupermercados {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
+
         System.out.println("\nPRUEBA DE EXPORTACION");
-        
+
         System.out.println(leche.toLineaExportar());
         System.out.println(arroz.toLineaExportar());
         System.out.println(detergente.toLineaExportar());
         System.out.println(huevos.toLineaExportar());
-        
+
         //PRUEBA DE SUPERMERCADOS
         System.out.println("\nPRUEBA DE SUPERMECADOS");
-        
+
         Supermercado mercadona = new Supermercado("Mercadona", "Caceres", "Centro");
         Supermercado lidl = new Supermercado("Lidl", "Caceres", "Norte");
-        
+
         System.out.println(mercadona);
         System.out.println(lidl);
+
+        //PRUEBA DE PRECIOS
+        System.out.println("\nPrueba de precios");
+
+        Precio precio1 = new Precio(leche, mercadona, 0.85, LocalDate.of(2026, 11, 30), false);
+        Precio precio2 = new Precio(arroz, lidl, 0.60, LocalDate.of(2026, 11, 30), false);
+        Precio precio3 = new Precio(huevos, mercadona, 2.40, LocalDate.of(2026, 11, 30), false);
+        Precio precio4 = new Precio(detergente, lidl, 8.00, LocalDate.of(2026, 11, 30), false);
+
+        List<Precio> precios = new ArrayList<>();
+        precios.add(precio1);
+        precios.add(precio2);
+        precios.add(precio3);
+        precios.add(precio4);
+
+        for (Precio p : precios) {
+            System.out.println(p);
+        }
+
+        //CAPTURA DE EXCEPCIONES
+        try {
+            Precio incorrecto = new Precio(leche, mercadona, -0.85, LocalDate.of(2026, 11, 30), false);
+        } catch (IllegalArgumentException e) {
+            System.out.println("ERROR: " + e.getMessage());
+
+        }
+
+        try {
+            Precio incorrecto = new Precio(leche, mercadona, 0, LocalDate.of(2026, 11, 30), false);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+        
+        try{
+            Producto incorrecto = new ProductoAlimentario("Arroz", "SOS", "Cereales", 0, "g", false);
+        } catch(IllegalArgumentException e){
+            System.out.println("ERROR: " + e.getMessage());
+        }
+        
+        try{
+            Producto incorrecto = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2.0, "1", 0, "Ropa");
+                
+        } catch (IllegalArgumentException e){
+            System.out.println("ERROR: " + e.getMessage());
+        }
     }
-  
+
 }

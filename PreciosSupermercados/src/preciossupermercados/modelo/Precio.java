@@ -6,26 +6,23 @@ package preciossupermercados.modelo;
 
 import java.time.LocalDate;
 
-
 /**
  *
  * @author IVAN
  */
-public class Precio implements Exportable{
+public class Precio implements Exportable {
     //ATRIBUTOS
-    
+
     private int id;
     private Producto producto;
     private Supermercado supermercado;
     private double importe;
     private LocalDate fecha;
     private boolean enOferta;
-    
+
     //CONSTRUCTOR PARA LOS ATRIBUTOS DE PRECIO
-   
-    
-    public Precio(Producto productor, Supermercado supermercado, double importe, LocalDate fecha, boolean enOferta){
-        
+    public Precio(Producto producto, Supermercado supermercado, double importe, LocalDate fecha, boolean enOferta) {
+
         setProducto(producto);
         setSupermercado(supermercado);
         setImporte(importe);
@@ -38,7 +35,7 @@ public class Precio implements Exportable{
     }
 
     public void setId(int id) {
-        if(id < 0){
+        if (id < 0) {
             throw new IllegalArgumentException("ID no valido");
         }
         this.id = id;
@@ -49,7 +46,7 @@ public class Precio implements Exportable{
     }
 
     public void setProducto(Producto producto) {
-        if(producto == null){
+        if (producto == null) {
             throw new IllegalArgumentException("Producto Obligatorio");
         }
         this.producto = producto;
@@ -60,7 +57,7 @@ public class Precio implements Exportable{
     }
 
     public void setSupermercado(Supermercado supermercado) {
-        if(supermercado == null){
+        if (supermercado == null) {
             throw new IllegalArgumentException("Supermercado obligatorio");
         }
         this.supermercado = supermercado;
@@ -71,8 +68,8 @@ public class Precio implements Exportable{
     }
 
     public void setImporte(double importe) {
-        if(importe <= 0){
-         throw new IllegalArgumentException("Importe no valido");
+        if (importe <= 0) {
+            throw new IllegalArgumentException("Importe no valido");
         }
         this.importe = importe;
     }
@@ -82,7 +79,7 @@ public class Precio implements Exportable{
     }
 
     public void setFecha(LocalDate fecha) {
-        if(fecha == null){
+        if (fecha == null) {
             throw new IllegalArgumentException("Fecha Obligatoria");
         }
         this.fecha = fecha;
@@ -95,16 +92,16 @@ public class Precio implements Exportable{
     public void setEnOferta(boolean enOferta) {
         this.enOferta = enOferta;
     }
-    
-    public double getPrecioUnitario(){
+
+    public double getPrecioUnitario() {
         return producto.getPrecioUnitario(importe);
     }
 
-      @Override
+    @Override
     public String toString() {
         return producto.getNombre() + " en " + supermercado.getNombre() + ": "
-                + String.format("%.2f €", importe)
-                + String.format(" (%.2f €/%s)", getPrecioUnitario(), producto.getUnidadReferencia())
+                + String.format("%.2f $", importe)
+                + String.format(" (%.2f $/%s)", getPrecioUnitario(), producto.getUnidadReferencia())
                 + (enOferta ? " OFERTA" : "");
     }
 
@@ -112,6 +109,5 @@ public class Precio implements Exportable{
     public String toLineaExportar() {
         return id + ";" + producto + ";" + supermercado + ";" + importe + ";" + fecha + ";" + enOferta;
     }
-    }
-   
 
+}
