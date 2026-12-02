@@ -16,7 +16,7 @@ public class ConexionBD {
     private static final String USUARIO = "root";
     private static final String  CLAVE = "";
     
-    public static Connection conectar()throws SQLException {
+    public static Connection conectar() throws SQLException {
         
         return DriverManager.getConnection(URL,USUARIO,CLAVE);
     }

@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.List;
 import java.util.ArrayList;
+import preciossupermercados.persistencia.ProductoDAO;
 
 /**
  *
@@ -25,7 +26,7 @@ public class PreciosSupermercados {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) {/*
         System.out.println("COMPARADOR DE PRECIOS");
         System.out.println("Bienvenidos al comparador de supermercados.");
 
@@ -142,6 +143,31 @@ public class PreciosSupermercados {
         } catch (IllegalArgumentException e){
             System.out.println("ERROR: " + e.getMessage());
         }
+         */
+            ProductoDAO pDao = new ProductoDAO();
+        /*try {
+            Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
+            Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
+            
+            
+            System.out.println("Id del arroz antes: " + arroz.getId());
+            pDao.insertar(arroz);
+            System.out.println("Id del detergente antes: " + detergente.getId());
+            pDao.insertar(detergente);
+            System.out.println("Id del arroz despues: " + arroz.getId());
+            System.out.println("Id del detergente despues: " + detergente.getId());
+            
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }*/
+        List<Producto> productos = pDao.listarTodos();
+        for ( Producto p : productos){
+               
+            System.out.println(p);
+        }
+        
+        //Producto encontrado = pDao.buscarPorId(4);
+        //System.out.println(encontrado);
     }
 
 }
