@@ -17,7 +17,8 @@ import java.util.List;
 import java.util.ArrayList;
 import preciossupermercados.persistencia.ProductoDAO;
 import  preciossupermercados.persistencia.SupermercadoDAO;
-
+import java.sql.*;
+import preciossupermercados.persistencia.PrecioDAO;
 /**
  *
  * @author IVAN
@@ -170,8 +171,8 @@ public class PreciosSupermercados {
         //Producto encontrado = pDao.buscarPorId(4);
         //System.out.println(encontrado);
         
-        SupermercadoDAO sDao = new SupermercadoDAO();
-       /* Supermercado supermercado = new Supermercado("Lidl", "Caceres", "Centro");
+       /* SupermercadoDAO sDao = new SupermercadoDAO();
+        Supermercado supermercado = new Supermercado("Lidl", "Caceres", "Centro");
         
         System.out.println("ID antes: " + supermercado.getId());
         sDao.insertar(supermercado);
@@ -181,8 +182,30 @@ public class PreciosSupermercados {
        for (Supermercado s : supermercados){
            System.out.println(s);
        }*/
-       Supermercado encontrado = sDao.buscarPorId(1);
-        System.out.println(encontrado);
+       //Supermercado encontrado = sDao.buscarPorId(1);
+        //System.out.println(encontrado);
+        
+       Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
+       Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
+       Supermercado lidl = new Supermercado("Lidl", "Caceres", "Centro");
+       Supermercado mercadona = new Supermercado("mercadona", "Caceres", "Centro");
+       
+       Precio precio1 = new Precio(detergente, mercadona, 8.00, LocalDate.of(2026, 11, 30), false);
+       Precio precio2 = new Precio(arroz, lidl, 0.60, LocalDate.of(2026, 11, 30), false);
+       
+       PrecioDAO precioDao = new PrecioDAO();
+        try {
+            System.out.println("ID precio 1 " + precio1.getId());
+            precioDao.insertar(precio1);
+            System.out.println("ID precio 2 " + precio2.getId());
+            precioDao.insertar(precio2);
+            
+            System.out.println("\nID precio 1 " + precio1.getId());
+            System.out.println("ID precio 2 " + precio2.getId());
+            
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
     }
 
 }
