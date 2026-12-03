@@ -24,10 +24,8 @@ public class ProductoDAO {
                 + "(nombre, tipo,marca, categoria, cantidad, unidad, ecologico, usos, ambito)"
                 + "values(?,?,?,?,?,?,?,?,?)";
 
-        try {
-
-            Connection conexionBD = ConexionBD.conectar();
-            PreparedStatement ps = conexionBD.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+        try (
+                Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, p.getNombre());
             ps.setString(2, p.getTipo());
@@ -52,12 +50,12 @@ public class ProductoDAO {
             }
 
             ps.execute();
-            ResultSet rs = ps.getGeneratedKeys();
 
-            if (rs.next()) {
-                p.setId(rs.getInt(1));
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    p.setId(rs.getInt(1));
+                }
             }
-
         } catch (SQLException e) {
             System.out.println("ERROR: " + e.getMessage());
         }
@@ -69,9 +67,7 @@ public class ProductoDAO {
         String sql = "SELECT * FROM producto";
 
         try (
-            Connection conexionBD = ConexionBD.conectar();
-            Statement st = conexionBD.createStatement();
-            ResultSet rs = st.executeQuery(sql)){
+                Connection conexionBD = ConexionBD.conectar(); Statement st = conexionBD.createStatement(); ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
                 String tipo = rs.getString("tipo");
@@ -111,8 +107,7 @@ public class ProductoDAO {
         String sql = "SELECT * from producto WHERE id = ?";
 
         try (
-            Connection conexionBD = ConexionBD.conectar();
-            PreparedStatement ps = conexionBD.prepareStatement(sql)){
+                Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
@@ -149,5 +144,27 @@ public class ProductoDAO {
             System.out.println("ERROR: " + e.getMessage());
         }
         return null;
+    }
+
+    public boolean actualizar(Producto p) {
+        String sql = "UPDATE producto SET nombre = ?,"
+                + "tipo = ?, marca = ?, categoria = ?,"
+                + "cantidad = ?, unidad = ?, ecologico = ?,"
+                + "usos = ?, ambito = ? WHERE id = ?";
+        try (Connection conexionBD = ConexionBD.conectar(); 
+                PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+            
+           ps.setString(1, p.getNombre());
+            ps.setString(2, p.getTipo());
+            ps.setString(3, p.getMarca());
+            ps.setString(4, p.getCategoria());
+            ps.setDouble(5, p.getCantidad());
+            ps.setString(6, p.getUnidad());
+            
+            
+        } catch (SQLException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+        return false;
     }
 }

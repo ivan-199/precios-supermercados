@@ -16,6 +16,7 @@ import java.time.Month;
 import java.util.List;
 import java.util.ArrayList;
 import preciossupermercados.persistencia.ProductoDAO;
+import  preciossupermercados.persistencia.SupermercadoDAO;
 
 /**
  *
@@ -144,7 +145,7 @@ public class PreciosSupermercados {
             System.out.println("ERROR: " + e.getMessage());
         }
          */
-            ProductoDAO pDao = new ProductoDAO();
+            //ProductoDAO pDao = new ProductoDAO();
         /*try {
             Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
             Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
@@ -160,14 +161,28 @@ public class PreciosSupermercados {
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
         }*/
-        List<Producto> productos = pDao.listarTodos();
+        /*List<Producto> productos = pDao.listarTodos();
         for ( Producto p : productos){
                
             System.out.println(p);
-        }
+        }*/
         
         //Producto encontrado = pDao.buscarPorId(4);
         //System.out.println(encontrado);
+        
+        SupermercadoDAO sDao = new SupermercadoDAO();
+       /* Supermercado supermercado = new Supermercado("Lidl", "Caceres", "Centro");
+        
+        System.out.println("ID antes: " + supermercado.getId());
+        sDao.insertar(supermercado);
+        System.out.println("ID despues: " + supermercado.getId());
+        
+       List<Supermercado> supermercados = sDao.listarTodos();
+       for (Supermercado s : supermercados){
+           System.out.println(s);
+       }*/
+       Supermercado encontrado = sDao.buscarPorId(1);
+        System.out.println(encontrado);
     }
 
 }
