@@ -185,16 +185,16 @@ public class PreciosSupermercados {
        //Supermercado encontrado = sDao.buscarPorId(1);
         //System.out.println(encontrado);
         
-       Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
+       /*Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
        Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
        Supermercado lidl = new Supermercado("Lidl", "Caceres", "Centro");
        Supermercado mercadona = new Supermercado("mercadona", "Caceres", "Centro");
        
        Precio precio1 = new Precio(detergente, mercadona, 8.00, LocalDate.of(2026, 11, 30), false);
-       Precio precio2 = new Precio(arroz, lidl, 0.60, LocalDate.of(2026, 11, 30), false);
+       Precio precio2 = new Precio(arroz, lidl, 0.60, LocalDate.of(2026, 11, 30), false);*/
        
        PrecioDAO precioDao = new PrecioDAO();
-        try {
+       /* try {
             System.out.println("ID precio 1 " + precio1.getId());
             precioDao.insertar(precio1);
             System.out.println("ID precio 2 " + precio2.getId());
@@ -205,7 +205,12 @@ public class PreciosSupermercados {
             
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
-        }
+        }*/
+       List<Precio> precios = precioDao.buscarPorProducto(8);
+       
+       for (Precio p : precios ) {
+           System.out.println(p);
+       }
     }
 
 }

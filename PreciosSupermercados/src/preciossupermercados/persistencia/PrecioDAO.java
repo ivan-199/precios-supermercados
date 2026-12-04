@@ -5,7 +5,11 @@
 package preciossupermercados.persistencia;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 import preciossupermercados.modelo.Precio;
+import preciossupermercados.modelo.Producto;
+import preciossupermercados.modelo.Supermercado;
 
 /**
  *
@@ -17,9 +21,35 @@ public class PrecioDAO {
     private final SupermercadoDAO sDao = new SupermercadoDAO();
 
     public void insertar(Precio p) {
-        // Crear validacion para no repetir existencias
+        
+        if (p.getProducto().getId() == 0){
+            
+            for (Producto existente : pDao.listarTodos()){
+                
+                if(existente.getNombre().equalsIgnoreCase(p.getProducto().getNombre()) 
+                        && existente.getMarca().equalsIgnoreCase(p.getProducto().getMarca())){
+                    
+                    p.getProducto().setId(existente.getId());
+                }
+            }
+        }
+        
         if (p.getProducto().getId() == 0) {
             pDao.insertar(p.getProducto());
+        }
+        
+        if (p.getSupermercado().getId() == 0){
+            
+            for (Supermercado existente : sDao.listarTodos()){
+                
+                if(existente.getNombre().equalsIgnoreCase(p.getSupermercado().getNombre()) 
+                        && existente.getLocalidad().equalsIgnoreCase(p.getSupermercado().getLocalidad())
+                        && existente.getZona().equalsIgnoreCase(p.getSupermercado().getZona())){
+                    
+                    p.getSupermercado().setId(existente.getId());
+                    
+                }
+            }
         }
         if (p.getSupermercado().getId() == 0) {
             sDao.insertar(p.getSupermercado());
@@ -52,5 +82,100 @@ public class PrecioDAO {
         
         
     }
-
+public List<Precio> listarTodos() {
+    List<Precio> precios =  new ArrayList<>();
+    String sql = "SELECT * FROM precio";
+    
+    
+    
+    try(Connection conexionBD = ConexionBD.conectar();
+            Statement st = conexionBD.createStatement()){
+        
+        ResultSet rs = st.executeQuery(sql);
+        
+        while (rs.next()) {
+            Producto producto = pDao.buscarPorId(rs.getInt("id_producto"));
+            Supermercado supermercado = sDao.buscarPorId(rs.getInt("id_supermercado"));
+            
+            Precio p = new Precio (producto, supermercado, 
+                    rs.getDouble("importe"),
+                    rs.getDate("fecha").toLocalDate(),
+                    rs.getBoolean("en_oferta"));
+            
+            p.setId(rs.getInt("id_precio"));
+            
+            precios.add(p);
+        }
+        
+        
+    }catch (SQLException e) {
+        System.out.println("ERROR: " + e.getMessage());
+    }
+        
+           return precios;
+}
+public List<Precio> buscarPorProducto(int productoid){
+    List<Precio> precios =  new ArrayList<>();
+    
+    String sql = "SELECT * FROM precio WHERE id_producto = ? ";
+    
+    try(Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement ps = conexionBD.prepareStatement(sql)){
+        
+        ps.setInt(1, productoid);
+        
+        ResultSet rs =  ps.executeQuery();
+        
+        while (rs.next()){
+            Producto producto = pDao.buscarPorId(rs.getInt("id_producto"));
+            Supermercado supermercado = sDao.buscarPorId(rs.getInt("id_producto"));
+            
+            Precio p = new Precio(producto, supermercado,
+            rs.getDouble("importe"),
+            rs.getDate("fecha").toLocalDate(),
+            rs.getBoolean("en_oferta"));
+            
+            p.setId(rs.getInt("id_precio"));
+            
+            precios.add(p);
+        }
+    } catch(SQLException e){
+        System.out.println("ERROR: " + e.getMessage() );
+    }
+    return precios;
+}
+public Precio buscar(int id){
+    String sql = "SELECT * FROM precio WHERE id_precio = ?";
+    
+    try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement ps = conexionBD.prepareStatement(sql)){
+        
+        ps.setInt(1, id);
+        ResultSet rs = ps.executeQuery();
+        
+        if (rs.next()){
+            
+            Producto producto = pDao.buscarPorId(
+            rs.getInt("id_producto"));
+            
+            Supermercado supermercado = sDao.buscarPorId(
+            rs.getInt("id_supermercado"));
+            
+            Precio p = new Precio(producto, supermercado,
+            rs.getDouble("importe"),
+            rs.getDate("fecha").toLocalDate(),
+            rs.getBoolean("en_oferta"));
+            
+            p.setId(rs.getInt("id_precio"));
+            
+            return p;
+            
+            
+        }
+        
+    }catch(SQLException e){
+        System.out.println("ERROR: " + e.getMessage());
+    }
+    return null;
+}
 }

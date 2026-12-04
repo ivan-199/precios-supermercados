@@ -151,20 +151,42 @@ public class ProductoDAO {
                 + "tipo = ?, marca = ?, categoria = ?,"
                 + "cantidad = ?, unidad = ?, ecologico = ?,"
                 + "usos = ?, ambito = ? WHERE id = ?";
-        try (Connection conexionBD = ConexionBD.conectar(); 
-                PreparedStatement ps = conexionBD.prepareStatement(sql)) {
-            
-           ps.setString(1, p.getNombre());
+        try (Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNombre());
             ps.setString(2, p.getTipo());
             ps.setString(3, p.getMarca());
             ps.setString(4, p.getCategoria());
             ps.setDouble(5, p.getCantidad());
             ps.setString(6, p.getUnidad());
-            
-            
+
         } catch (SQLException e) {
             System.out.println("ERROR: " + e.getMessage());
         }
         return false;
+    }
+
+    public int buscarExistente(Producto p) {
+        String sql = "SELECT id FROM producto where nombre =  ? "
+                + "AND tipo = ? AND marca = ? AND categoria = ? "
+                + "AND cantidad = ? ANd unidad = ? ";
+
+        try (Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNombre());
+            ps.setString(2, p.getTipo());
+            ps.setString(3, p.getMarca());
+            ps.setString(4, p.getCategoria());
+            ps.setDouble(5, p.getCantidad());
+            ps.setString(6, p.getUnidad());
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("id");
+            }
+        } catch (SQLException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+        return 0;
     }
 }
