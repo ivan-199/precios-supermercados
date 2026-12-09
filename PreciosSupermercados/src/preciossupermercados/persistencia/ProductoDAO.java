@@ -160,6 +160,25 @@ public class ProductoDAO {
             ps.setDouble(5, p.getCantidad());
             ps.setString(6, p.getUnidad());
 
+            if (p instanceof ProductoAlimentario) {
+                ProductoAlimentario pa = (ProductoAlimentario) p;
+
+                ps.setBoolean(7, pa.isEcologico());
+                ps.setNull(8, Types.INTEGER);
+                ps.setNull(9, Types.VARCHAR);
+
+            } else {
+                ProductoLimpieza pl = (ProductoLimpieza) p;
+
+                ps.setNull(7, Types.BOOLEAN);
+                ps.setInt(8, pl.getUsos());
+                ps.setString(9, pl.getAmbito());
+            }
+
+            ps.setInt(10, p.getId());
+
+            return ps.executeUpdate() > 0;
+            
         } catch (SQLException e) {
             System.out.println("ERROR: " + e.getMessage());
         }
@@ -189,4 +208,23 @@ public class ProductoDAO {
         }
         return 0;
     }
+    
+    
+    public boolean eliminar(int id) {
+
+    String sql = "DELETE FROM producto WHERE id = ?";
+
+    try (Connection conexionBD = ConexionBD.conectar();
+         PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+
+        ps.setInt(1, id);
+
+        return ps.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        System.out.println("ERROR: " + e.getMessage());
+    }
+
+    return false;
+}
 }

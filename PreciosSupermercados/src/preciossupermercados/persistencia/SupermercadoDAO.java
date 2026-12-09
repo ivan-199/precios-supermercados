@@ -86,5 +86,41 @@ public class SupermercadoDAO {
         }
         return null;
     }
-    
+    public boolean actualizar(Supermercado s) {
+
+    String sql = "UPDATE supermercado SET nombre = ?, "
+            + "localidad = ?, zona = ? WHERE id = ?";
+
+    try (Connection conexionBD = ConexionBD.conectar();
+         PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+
+        ps.setString(1, s.getNombre());
+        ps.setString(2, s.getLocalidad());
+        ps.setString(3, s.getZona());
+        ps.setInt(4, s.getId());
+
+        return ps.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        System.out.println("ERROR: " + e.getMessage());
+    }
+
+    return false;
+}
+    public boolean eliminar (int id){
+        String sql = "DELETE DROM supermercado WHERE id = ?";
+        
+        try(Connection conexionBD = ConexionBD.conectar();
+                PreparedStatement ps = conexionBD.prepareStatement(sql)) {
+            
+            ps.setInt(1, id);
+            
+            return ps.executeUpdate() >0;
+            
+            
+        } catch (SQLException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+        return false;
+    }
 }

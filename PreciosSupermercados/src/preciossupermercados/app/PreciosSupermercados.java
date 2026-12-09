@@ -16,9 +16,12 @@ import java.time.Month;
 import java.util.List;
 import java.util.ArrayList;
 import preciossupermercados.persistencia.ProductoDAO;
-import  preciossupermercados.persistencia.SupermercadoDAO;
+import preciossupermercados.persistencia.SupermercadoDAO;
 import java.sql.*;
 import preciossupermercados.persistencia.PrecioDAO;
+import java.util.Map;
+import java.util.HashMap;
+
 /**
  *
  * @author IVAN
@@ -146,7 +149,7 @@ public class PreciosSupermercados {
             System.out.println("ERROR: " + e.getMessage());
         }
          */
-            //ProductoDAO pDao = new ProductoDAO();
+        //ProductoDAO pDao = new ProductoDAO();
         /*try {
             Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
             Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
@@ -162,16 +165,16 @@ public class PreciosSupermercados {
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
         }*/
-        /*List<Producto> productos = pDao.listarTodos();
+ /*List<Producto> productos = pDao.listarTodos();
         for ( Producto p : productos){
                
             System.out.println(p);
         }*/
-        
+
         //Producto encontrado = pDao.buscarPorId(4);
         //System.out.println(encontrado);
-        
-       /* SupermercadoDAO sDao = new SupermercadoDAO();
+
+        /* SupermercadoDAO sDao = new SupermercadoDAO();
         Supermercado supermercado = new Supermercado("Lidl", "Caceres", "Centro");
         
         System.out.println("ID antes: " + supermercado.getId());
@@ -182,19 +185,17 @@ public class PreciosSupermercados {
        for (Supermercado s : supermercados){
            System.out.println(s);
        }*/
-       //Supermercado encontrado = sDao.buscarPorId(1);
+        //Supermercado encontrado = sDao.buscarPorId(1);
         //System.out.println(encontrado);
-        
-       /*Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
+        /*Producto arroz = new ProductoAlimentario("Arroz", "SOS", "Cereales", 500, "g", false);
        Producto detergente = new ProductoLimpieza("Detergente", "Ariel", "Ropa", 2, "1", 40, "Ropa");
        Supermercado lidl = new Supermercado("Lidl", "Caceres", "Centro");
        Supermercado mercadona = new Supermercado("mercadona", "Caceres", "Centro");
        
        Precio precio1 = new Precio(detergente, mercadona, 8.00, LocalDate.of(2026, 11, 30), false);
        Precio precio2 = new Precio(arroz, lidl, 0.60, LocalDate.of(2026, 11, 30), false);*/
-       
-       PrecioDAO precioDao = new PrecioDAO();
-       /* try {
+        //PrecioDAO precioDao = new PrecioDAO();
+        /* try {
             System.out.println("ID precio 1 " + precio1.getId());
             precioDao.insertar(precio1);
             System.out.println("ID precio 2 " + precio2.getId());
@@ -206,11 +207,80 @@ public class PreciosSupermercados {
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
         }*/
-       List<Precio> precios = precioDao.buscarPorProducto(8);
+ /* Precio encontrado = precioDao.buscar(9999);
        
-       for (Precio p : precios ) {
+       if (encontrado == null){
+           System.out.println("Precio no encontrado");
+       } else {
+           System.out.println(encontrado);
+       }
+       
+       List<Precio> precios = precioDao.buscar("arroz");
+       
+       for (Precio p : precios){
            System.out.println(p);
        }
+       
+        System.out.println("\nBusqueda por rango de importe: ");
+        
+        List<Precio> preciosRango = precioDao.buscar(0.50, 2.00);
+        
+        for (Precio p : preciosRango){
+            System.out.println(p);
+        }*/
+        PrecioDAO precioDao = new PrecioDAO();
+        ProductoDAO pDao = new ProductoDAO();
+
+        SupermercadoDAO sDao = new SupermercadoDAO();
+
+        Producto productoPrueba = new ProductoAlimentario("Producto prueba", "prueba ", "Cereales", 500, "g", false);
+        pDao.insertar(productoPrueba);
+
+        System.out.println("ID generado: " + productoPrueba);
+
+        if (productoPrueba.getId() > 0) {
+            boolean eliminado = pDao.eliminar(productoPrueba.getId());
+            System.out.println("Eliminado: " + eliminado);
+            System.out.println(pDao.buscarPorId(productoPrueba.getId()));
+        }
+        List<Producto> productos = pDao.listarTodos();
+        List<Precio> precios = precioDao.listarTodos();
+        List<Supermercado> supermercados = sDao.listarTodos();
+
+        Map<Integer, Producto> mapaProductos = new HashMap<>();
+
+        for (Producto p : productos) {
+            mapaProductos.put(p.getId(), p);
+
+        }
+        System.out.println(mapaProductos.get(3));
+
+        System.out.println("\nProductos:");
+
+        for (Producto p : productos) {
+            System.out.println(p);
+
+        }
+        System.out.println("\nSupermercados:");
+
+        for (Supermercado s : supermercados) {
+            System.out.println(s);
+
+        }
+        System.out.println("\nPrecios:");
+        for (Precio p : precios) {
+            System.out.println(p);
+        }
+        Precio precioPrueba = precioDao.buscar(2);
+        if (precioPrueba != null){
+            System.out.println("Antes: " + precioPrueba);
+            precioPrueba.setImporte(0.60);
+            boolean actualizado = precioDao.actualizar(precioPrueba);
+            System.out.println("Actualizado: " + actualizado);
+            System.out.println("Despues: " + precioDao.buscar(2));
+        }
+
+        
     }
 
 }

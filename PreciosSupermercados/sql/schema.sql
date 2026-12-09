@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-11-2026 a las 11:38:32
+-- Tiempo de generación: 09-12-2026 a las 11:09:38
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.3.36
 
@@ -36,6 +36,16 @@ CREATE TABLE `precio` (
   `en_oferta` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `precio`
+--
+
+INSERT INTO `precio` (`id_precio`, `id_producto`, `id_supermercado`, `importe`, `fecha`, `en_oferta`) VALUES
+(1, 7, 5, 8.00, '2026-11-30', 0),
+(2, 8, 6, 0.60, '2026-11-30', 0),
+(3, 9, 7, 8.00, '2026-11-30', 0),
+(4, 10, 8, 0.60, '2026-11-30', 0);
+
 -- --------------------------------------------------------
 
 --
@@ -55,6 +65,22 @@ CREATE TABLE `producto` (
   `ambito` varchar(30) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `producto`
+--
+
+INSERT INTO `producto` (`id`, `nombre`, `tipo`, `marca`, `categoria`, `cantidad`, `unidad`, `ecologico`, `usos`, `ambito`) VALUES
+(1, 'Leche entera', 'ALIMENTARIO', 'Hacendado', 'Lacteos', 1.00, 'l', 0, NULL, NULL),
+(2, 'Detergente', 'LIMPIEZA', 'Bosque Verde', 'Lavavajillas', 750.00, 'ml', NULL, 30, 'hogar'),
+(3, 'Arroz', 'ALIMENTARIO', 'SOS Actualizado', 'Cereales', 500.00, 'g', 0, NULL, NULL),
+(4, 'Detergente', 'LIMPIEZA', 'Ariel', 'Ropa', 2.00, '1', NULL, 40, 'Ropa'),
+(5, 'Detergente', 'LIMPIEZA', 'Ariel', 'Ropa', 2.00, '1', NULL, 40, 'Ropa'),
+(6, 'Arroz', 'ALIMENTARIO', 'SOS', 'Cereales', 500.00, 'g', 0, NULL, NULL),
+(7, 'Detergente', 'LIMPIEZA', 'Ariel', 'Ropa', 2.00, '1', NULL, 40, 'Ropa'),
+(8, 'Arroz', 'ALIMENTARIO', 'SOS', 'Cereales', 500.00, 'g', 0, NULL, NULL),
+(9, 'Detergente', 'LIMPIEZA', 'Ariel', 'Ropa', 2.00, '1', NULL, 40, 'Ropa'),
+(10, 'Arroz', 'ALIMENTARIO', 'SOS', 'Cereales', 500.00, 'g', 0, NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -67,6 +93,20 @@ CREATE TABLE `supermercado` (
   `localidad` varchar(100) DEFAULT NULL,
   `zona` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `supermercado`
+--
+
+INSERT INTO `supermercado` (`id`, `nombre`, `localidad`, `zona`) VALUES
+(1, 'Lidl', 'Caceres', 'Centro'),
+(2, 'Lidl', 'Caceres', 'Centro'),
+(3, 'mercadona', 'Caceres', 'Centro'),
+(4, 'Lidl', 'Caceres', 'Centro'),
+(5, 'mercadona', 'Caceres', 'Centro'),
+(6, 'Lidl', 'Caceres', 'Centro'),
+(7, 'mercadona', 'Caceres', 'Centro'),
+(8, 'Lidl', 'Caceres', 'Centro');
 
 --
 -- Índices para tablas volcadas
@@ -98,19 +138,19 @@ ALTER TABLE `supermercado`
 -- AUTO_INCREMENT de la tabla `precio`
 --
 ALTER TABLE `precio`
-  MODIFY `id_precio` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_precio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `supermercado`
 --
 ALTER TABLE `supermercado`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
