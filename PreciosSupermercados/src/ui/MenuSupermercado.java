@@ -55,7 +55,7 @@ public class MenuSupermercado {
                         actualizar();
                         break;
                     case 5:
-                        System.out.println("Eliminar supermercado");
+                        eliminar();
                         break;
                     case 0:
                         System.out.println("Volviendo al menu");
@@ -137,7 +137,7 @@ public class MenuSupermercado {
 
         try {
             listar();
-            System.out.println("========Actualizar supermercado========");
+            System.out.println("======== Actualizar supermercado ========");
 
             System.out.println("Introduce el ID: ");
             int id = Integer.parseInt(usuario.nextLine());

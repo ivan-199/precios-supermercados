@@ -108,7 +108,7 @@ public class SupermercadoDAO {
     return false;
 }
     public boolean eliminar (int id){
-        String sql = "DELETE DROM supermercado WHERE id = ?";
+        String sql = "DELETE FROM supermercado WHERE id = ?";
         
         try(Connection conexionBD = ConexionBD.conectar();
                 PreparedStatement ps = conexionBD.prepareStatement(sql)) {
