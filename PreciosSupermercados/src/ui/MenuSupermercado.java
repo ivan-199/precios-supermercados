@@ -86,7 +86,14 @@ public class MenuSupermercado {
             String zona = usuario.nextLine();
 
             Supermercado s = new Supermercado(nombre, localidad, zona);
-            sDao.insertar(s);
+            
+            int idExistente = sDao.buscarExistente(s);
+            
+            if(idExistente > 0){
+                
+                System.out.println("El supermercado ya existe");
+                return;
+            }
 
             if (s.getId() > 0) {
                 System.out.println("Supermercado añadido correctamente");

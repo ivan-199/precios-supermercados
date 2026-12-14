@@ -42,6 +42,8 @@ public class MenuPrecio {
             System.out.println("3. Buscar precio");
             System.out.println("4. Actualizar precio");
             System.out.println("5. Eliminar precio");
+            System.out.println("6. Buscar por nombre");
+            System.out.println("7. buscar por rango");
             System.out.println("0. Volver");
 
             System.out.println("Seleccione una opcion:");

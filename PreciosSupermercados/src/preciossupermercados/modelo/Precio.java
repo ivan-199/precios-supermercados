@@ -68,7 +68,7 @@ public class Precio implements Exportable {
     }
 
     public void setImporte(double importe) {
-        if (importe <= 0) {
+        if (!Double.isFinite(importe) || importe <= 0) {
             throw new IllegalArgumentException("Importe no valido");
         }
         this.importe = importe;

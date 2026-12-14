@@ -135,7 +135,14 @@ public class MenuProducto {
                 p = new ProductoLimpieza(nombre, marca, categoria, cantidad, unidad, usos, ambito);
 
             }
-
+            
+            // REVISAR
+            int idExistente = pDao.buscarExistente(p);
+            
+            if(idExistente > 0){
+                System.out.println("El producto ya existe");
+                return;
+            }
             pDao.insertar(p);
 
             if (p.getId() > 0) {

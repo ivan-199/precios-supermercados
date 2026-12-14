@@ -79,7 +79,7 @@ public abstract class Producto implements Exportable {
     }
 
     public void setCantidad(double cantidad) {
-        if (cantidad <= 0) {
+        if (!Double.isFinite(cantidad) || cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
         this.cantidad = cantidad;

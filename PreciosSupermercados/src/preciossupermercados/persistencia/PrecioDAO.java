@@ -121,7 +121,7 @@ public class PrecioDAO {
 
             while (rs.next()) {
                 Producto producto = pDao.buscarPorId(rs.getInt("id_producto"));
-                Supermercado supermercado = sDao.buscarPorId(rs.getInt("id_producto"));
+                Supermercado supermercado = sDao.buscarPorId(rs.getInt("id_supermercado"));
 
                 Precio p = new Precio(producto, supermercado,
                         rs.getDouble("importe"),
