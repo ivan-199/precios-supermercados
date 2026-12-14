@@ -71,13 +71,18 @@ public class ProductoLimpieza extends Producto {
         return ambito;
     }
 
-    public void setAmbito(String ambito) {
+   public void setAmbito(String ambito) {
 
-        if (HOGAR.equals(ambito) || ROPA.equals(ambito) || VAJILLA.equals(ambito)) {
-            throw new IllegalArgumentException("Ambito no valido");
-        }
-        this.ambito = ambito;
+    if (!(HOGAR.equalsIgnoreCase(ambito)
+            || ROPA.equalsIgnoreCase(ambito)
+            || VAJILLA.equalsIgnoreCase(ambito))) {
+
+        throw new IllegalArgumentException("Ambito no valido");
     }
+
+    this.ambito = ambito;
+}
+    
 
     @Override
     public String toLineaExportar() {

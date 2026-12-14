@@ -41,7 +41,7 @@ public class SupermercadoDAO {
         List<Supermercado> supermercados = new ArrayList<>();
         String sql = "SELECT * FROM supermercado";
 
-        try (Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql); ResultSet rs = ps.executeQuery(sql)) {
+        try (Connection conexionBD = ConexionBD.conectar(); PreparedStatement ps = conexionBD.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 Supermercado s = new Supermercado(
@@ -123,4 +123,19 @@ public class SupermercadoDAO {
         }
         return false;
     }
+    
+    public int buscarExistente(Supermercado s) {
+
+    for (Supermercado existente : listarTodos()) {
+
+        if (existente.getNombre().equalsIgnoreCase(s.getNombre())
+                && existente.getLocalidad().equalsIgnoreCase(s.getLocalidad())
+                && java.util.Objects.equals(existente.getZona(), s.getZona())) {
+
+            return existente.getId();
+        }
+    }
+
+    return 0;
+}
 }

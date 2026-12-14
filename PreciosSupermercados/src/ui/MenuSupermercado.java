@@ -94,6 +94,7 @@ public class MenuSupermercado {
                 System.out.println("El supermercado ya existe");
                 return;
             }
+            sDao.insertar(s);
 
             if (s.getId() > 0) {
                 System.out.println("Supermercado añadido correctamente");
